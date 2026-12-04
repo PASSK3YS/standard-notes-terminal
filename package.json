@@ -1,6 +1,6 @@
 {
   "name": "standard-notes-terminal",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "main": "src/main.css",
   "sn": {
     "main": "src/main.css"
