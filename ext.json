@@ -1,0 +1,18 @@
+{
+  "identifier": "net.colfer.kieran.standardnotesterminal",
+  "name": "Standard Notes Terminal",
+  "content_type": "SN|Theme",
+  "area": "themes",
+  "version": "0.1.0",
+  "description": "A dark terminal-inspired theme for Standard Notes, with green accents and monospace navigation.",
+  "url": "https://passk3ys.github.io/standard-notes-terminal/src/main.css",
+  "download_url": "https://github.com/PASSK3YS/standard-notes-terminal/archive/refs/heads/main.zip",
+  "marketing_url": "https://github.com/PASSK3YS/standard-notes-terminal",
+  "latest_url": "https://passk3ys.github.io/standard-notes-terminal/ext.json",
+  "dock_icon": {
+    "type": "circle",
+    "background_color": "#101513",
+    "foreground_color": "#8ce6ad",
+    "border_color": "#35463d"
+  }
+}
