@@ -1,9 +1,9 @@
 {
   "identifier": "net.colfer.kieran.standardnotesterminal",
-  "name": "Standard Notes Terminal",
+  "name": "Terminal",
   "content_type": "SN|Theme",
   "area": "themes",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A dark CRT-inspired theme with scanlines, phosphor highlights, and a terminal search prompt.",
   "url": "https://cdn.jsdelivr.net/gh/PASSK3YS/standard-notes-terminal@main/src/main.css",
   "download_url": "https://github.com/PASSK3YS/standard-notes-terminal/archive/refs/heads/main.zip",
