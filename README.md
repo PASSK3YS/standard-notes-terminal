@@ -4,10 +4,10 @@ A dark, terminal-inspired theme for Standard Notes. It uses muted green accents,
 
 ## Install
 
-Once GitHub Pages is serving the root of the `main` branch, open **Preferences → Plugins → Install Custom Plugin** in Standard Notes and paste:
+Open **Preferences → Plugins → Install Custom Plugin** in Standard Notes and paste:
 
 ```text
-https://passk3ys.github.io/standard-notes-terminal/ext.json
+https://cdn.jsdelivr.net/gh/PASSK3YS/standard-notes-terminal@main/ext.json
 ```
 
 ## Source and license
