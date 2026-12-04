@@ -3,7 +3,7 @@
   "name": "Standard Notes Terminal",
   "content_type": "SN|Theme",
   "area": "themes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A dark terminal-inspired theme for Standard Notes, with green accents and monospace navigation.",
   "url": "https://cdn.jsdelivr.net/gh/PASSK3YS/standard-notes-terminal@main/src/main.css",
   "download_url": "https://github.com/PASSK3YS/standard-notes-terminal/archive/refs/heads/main.zip",
