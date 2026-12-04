@@ -1,5 +1,7 @@
 # Standard Notes Terminal
 
+> **Experimental theme.** Appearance may change as the theme evolves or as Standard Notes updates its interface.
+
 A dark, terminal-inspired theme for Standard Notes. It uses muted green accents, monospace sidebar and search text, and a green edge on selected notes. Note text keeps the original editor typeface.
 
 ## Install
