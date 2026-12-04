@@ -1,5 +1,12 @@
 :root {
   --terminal-monospace: "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --terminal-phosphor: #a3f8c2;
+  --terminal-phosphor-glow: rgb(117 246 169 / 23%);
+  --terminal-scanlines: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgb(0 0 0 / 18%) 2px 3px
+  );
 
   --sn-stylekit-editor-font-family: "Lato", sans-serif;
   --sn-stylekit-sans-serif-font: "Lato", sans-serif;
@@ -72,29 +79,95 @@ body {
   font-family: "Lato", sans-serif !important;
 }
 
-/* Sidebar and search use terminal typography. */
-#navigation,
-#items-column input#search-bar {
+/* CRT texture lives behind the navigation and note list. */
+#navigation #navigation-content,
+#items-column #notes-scrollable {
+  background-image:
+    var(--terminal-scanlines),
+    radial-gradient(ellipse at 20% 0%, #1e3629 0%, transparent 70%);
+}
+
+#navigation {
   font-family: var(--terminal-monospace);
 }
 
+#navigation .section-title-bar {
+  color: var(--terminal-phosphor);
+  letter-spacing: 0.11em;
+  text-shadow: 0 0 9px var(--terminal-phosphor-glow);
+  text-transform: uppercase;
+}
+
+#navigation .tag.selected {
+  background-image: linear-gradient(90deg, rgb(117 246 169 / 12%), transparent 90%);
+  box-shadow: inset 2px 0 var(--terminal-phosphor);
+}
+
+/* Keep the search input and its actions intact. Only its leading icon changes. */
 #items-column :has(> input#search-bar) {
-  background-color: var(--sn-stylekit-secondary-background-color);
+  background-color: #0b1711;
+  background-image: var(--terminal-scanlines);
   border: 1px solid var(--sn-stylekit-input-border-color);
   border-radius: var(--sn-stylekit-general-border-radius);
+  box-shadow: inset 0 1px 6px #070d09;
 }
 
 #items-column :has(> input#search-bar):focus-within {
-  border-color: var(--sn-stylekit-info-color);
+  border-color: var(--terminal-phosphor);
+  box-shadow: inset 0 1px 6px #070d09, 0 0 10px var(--terminal-phosphor-glow);
 }
 
-/* Keep selection distinct from the app's existing hover treatment. */
+#items-column input#search-bar {
+  caret-color: var(--terminal-phosphor);
+  font-family: var(--terminal-monospace);
+}
+
+#items-column :has(> input#search-bar) > :first-child:has(> svg) > svg {
+  display: none;
+}
+
+#items-column :has(> input#search-bar) > :first-child:has(> svg)::before {
+  color: var(--terminal-phosphor);
+  content: "›" / "";
+  font: 600 1.125rem/1 var(--terminal-monospace);
+  text-shadow: 0 0 8px var(--terminal-phosphor-glow);
+}
+
+#items-column :has(> input#search-bar) > :first-child:has(> svg)::after {
+  align-self: center;
+  background: var(--terminal-phosphor);
+  box-shadow: 0 0 7px var(--terminal-phosphor-glow);
+  content: "";
+  height: 2px;
+  margin-inline-start: 2px;
+  transform: translateY(0.27rem);
+  width: 0.36rem;
+}
+
 #notes-scrollable .content-list-item.selected {
-  background-color: var(--navigation-item-selected-background-color);
-  border-inline-start-color: var(--sn-stylekit-info-color);
+  background-color: #192b22;
+  background-image:
+    var(--terminal-scanlines),
+    linear-gradient(90deg, rgb(117 246 169 / 19%), transparent 90%);
+  border-inline-start-color: var(--terminal-phosphor);
+  box-shadow:
+    inset 10px 0 16px -12px var(--terminal-phosphor),
+    inset 0 1px rgb(163 248 194 / 17%);
 }
 
 :is(#navigation, #items-column) :is(button, a[href], [role="button"], [role="menuitem"], #notes-scrollable):focus-visible {
-  outline: 2px solid var(--sn-stylekit-info-color);
+  outline: 2px solid var(--terminal-phosphor);
   outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #items-column :has(> input#search-bar:focus) > :first-child:has(> svg)::after {
+    animation: terminal-cursor-blink 800ms step-end 3;
+  }
+
+  @keyframes terminal-cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
 }
